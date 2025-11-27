@@ -1,6 +1,17 @@
 /* Font: Work Sans */
 @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap');
 
+:root{
+  --deep: #5A4A42;      /* ana koyu metin */
+  --accent: #D79A7E;    /* başlık / vurgu */
+  --bg-soft: #FFF8F2;   /* kart/arka plan */
+  --btn: #F5C9B8;       /* buton ana */
+  --nav-dark-bg: #5A4A42;/* koyu nav arka plan (varsa) */
+  --nav-text-light: #FFF8F2; /* koyu arka planlarda okunur metin */
+  --nav-text-dark: #5A4A42;  /* açık arka planda okunur metin */
+  --muted: #A0897E;     /* footer gibi */
+}
+
 /* Genel */
 html, body {
   margin: 0; padding: 0;
@@ -68,23 +79,28 @@ h1, h2, h3, h4 {
     font-family: 'Work Sans', sans-serif;
 }
 
-/* Butonlar */
 .btn-primary {
-    background-color: #F5C9B8; /* yumuşak şampanya pembesi */
-    border: none;
-    color: #5A4A42;
-    font-weight: 700;
-    padding: 10px 25px;
-    border-radius: 30px;
-    box-shadow: 0 6px 12px rgba(215, 154, 126, 0.4);
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    font-family: 'Work Sans', sans-serif;
+  background-color: var(--btn); /* pastel buton rengi */
+  border: none;
+  color: var(--deep);            /* koyu metin */
+  font-weight: 700;
+  padding: 10px 25px;
+  border-radius: 30px;
+  box-shadow: 0 6px 12px rgba(215, 154, 126, 0.4);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn-primary:hover {
     background-color: #D79A7E; /* koyu şampanya pembesi */
     box-shadow: 0 10px 25px rgba(215, 154, 126, 0.6);
     cursor: pointer;
+}
+
+/* Eğer koyu buton da istiyorsan: */
+.btn-dark {
+  background-color: #F5C9B8;
+  border-color: #F5C9B8;
+  color: #fff;
 }
 
 /* Form input focus */
@@ -96,16 +112,15 @@ h1, h2, h3, h4 {
     font-family: 'Work Sans', sans-serif;
 }
 
-/* Linkler */
 a {
-    color: #D79A7E;
-    text-decoration: none;
-    transition: color 0.3s ease;
-    font-family: 'Work Sans', sans-serif;
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-family: 'Work Sans', sans-serif;
 }
 
 a:hover {
-    color: #F5C9B8;
+  color: var(--btn);
 }
 
 /* Footer */
@@ -239,14 +254,14 @@ footer {
 }
 .education-row {
   display: flex;
-  gap: 20px; /* Kartlar arasında yatay boşluk */
-  flex-wrap: wrap; /* Küçük ekranlarda alt alta geçiş */
-  justify-content: center; /* Ortalanması için */
+  gap: 20px;
+  flex-wrap: wrap; 
+  justify-content: center; 
 }
 
 .col-education {
-  flex: 1 1 300px; /* Esnek genişlik, minimum 300px */
-  max-width: 350px; /* Maksimum genişlik */
+  flex: 1 1 300px; 
+  max-width: 350px; 
 }
 
 .education-card {
@@ -260,7 +275,7 @@ footer {
   transform: translateY(-5px);
   box-shadow: 0 10px 25px rgba(215, 154, 126, 0.5);
 }
-/* Ortak beyaz kart stili */
+
 .white-card {
     background-color: #fff;
     border-radius: 1rem; /* .rounded-4 karşılığı */
@@ -274,8 +289,7 @@ footer {
     box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
 }
 /* filename: css/site.css */
-/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
+
 
 a.navbar-brand {
   white-space: normal;
@@ -284,20 +298,44 @@ a.navbar-brand {
 }
 
 a {
-  color: #0077cc;
+  color: #444547;
 }
 
-.btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.nav-pills .nav-link,
+.nav-pills .nav-link:link,
+.nav-pills .nav-link:visited {
+  color: black !important;               
+  font-weight: 600;
+  border-radius: 8px;
+  margin: 0.15rem;
+  padding: 0.5rem 0.9rem;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.nav-pills .nav-link:hover {
+  background-color: rgba(68, 68, 71, 0.9); 
+  color: #fff !important;
+  transform: translateY(-2px);
 }
+
+.nav-pills .nav-link.active,
+.nav-pills .nav-link.show {
+  background-color: var(--nav-dark-bg); 
+  color: #fff !important;          
+  font-weight: 700 !important;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  border-bottom: 3px solid #111 !important;
+}
+
+
+.nav-pills .nav-link.active span,
+.nav-pills .nav-link.show span {
+  color: #fff !important;
+}
+
 
 .border-top {
   border-top: 1px solid #e5e5e5;
@@ -325,14 +363,141 @@ button.accept-policy {
 
 .no-select,
 .no-select * {
-  -webkit-user-select: none; /* Safari/Chrome */
-  -moz-user-select: none;    /* Firefox */
-  -ms-user-select: none;     /* IE10+ */
-  user-select: none;         /* standart */
+  -webkit-user-select: none; 
+  -moz-user-select: none;    
+  -ms-user-select: none;     
+  user-select: none;         
 }
 
 .navbar .nav-link.no-select {
-  color: #ffffff !important; /* beyaz metin */
+  color: #ffffff !important; 
   transition: background-color .15s ease;
 }
 
+.accordion-body a,
+.accordion-body a.verify-link {
+  display: inline-block;
+  color: var(--deep);
+  font-weight: 700;
+  padding: 6px 10px;               
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background .18s ease, color .15s ease, transform .12s ease, box-shadow .18s ease;
+  border: none;
+  box-shadow: none;
+}
+
+
+.accordion-body a:hover,
+.accordion-body a.verify-link:hover {
+  background: var(--nav-dark-bg);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  text-decoration: none;
+}
+
+.accordion-body a:active,
+.accordion-body a:focus {
+  outline: none;
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-body a,
+  .accordion-body a.verify-link {
+    transition: none;
+  }
+  .accordion-body a:hover,
+  .accordion-body a.verify-link:hover {
+    transform: none;
+  }
+}
+
+
+.card-body ul.list-group {
+  display: flex;
+  flex-wrap: wrap;      
+  gap: 8px;             
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.card-body ul.list-group li.list-group-item {
+  flex: 0 1 auto;       
+  display: inline-block;  
+  white-space: nowrap;    
+  background-color: #fff;
+  color: var(--deep);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(215,154,126,0.2);
+  list-style: none;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-body ul.list-group li.list-group-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(215,154,126,0.3);
+}
+.list-group-horizontal li {
+  display: inline-flex; 
+  margin-right: 0.1rem; 
+  margin-bottom: 0.2rem; 
+}
+
+.diploma-thumb {
+  width: 100%;
+  height: 320px;           
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;         
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(20,20,20,0.05);
+}
+
+.diploma-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;     
+  display: block;
+}
+
+@media (max-width: 576px) {
+  .diploma-thumb { height: 200px; padding: 8px; }
+}
+
+
+.verify-link {
+  display: inline-block;
+  color: var(--deep);
+  font-weight: 700;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background .18s ease, color .15s ease, transform .12s ease, box-shadow .18s ease;
+  border: none;
+  box-shadow: none;
+  background-color: var(--btn);
+}
+
+/* hover / etkileşim */
+.verify-link:hover {
+  background: var(--nav-dark-bg);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* küçük boyut için (opsiyonel) */
+.verify-link.btn-sm {
+  padding: 5px 9px;
+  font-size: 0.82rem;
+}
